@@ -5,7 +5,7 @@ import { exportUrl } from './exportUrl';
 import { enableReadySignal } from './readySignal';
 
 // Tell the renderer as early as possible that the print page will signal when it is ready (see Report.tsx).
-if (window.location.pathname.includes(`/a/${PLUGIN_ID}/print`)) {
+if (locationService.getLocation().pathname.includes(`/a/${PLUGIN_ID}/print`)) {
   enableReadySignal();
 }
 
@@ -20,7 +20,7 @@ export const plugin = new AppPlugin<{}>().setRootPage(PrintPage).addLink({
     const loc = locationService.getLocation();
     const url = exportUrl(loc.pathname, loc.search, config.appSubUrl || '');
     if (url) {
-      window.open(url, '_blank');
+      window.open(url, '_blank', 'noopener,noreferrer');
     }
   },
 });

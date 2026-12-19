@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import { locationService } from '@grafana/runtime';
 import { Report } from '../components/Report';
 
 // Page /a/itasli-pdfexport-app/print?uid=...&from=...&to=...&var-x=...: A4 layout of a dashboard.
@@ -11,7 +12,7 @@ export default function PrintPage() {
     d.className = 'pdfx';
     return d;
   });
-  const [q] = useState(() => new URLSearchParams(window.location.search));
+  const [q] = useState(() => new URLSearchParams(locationService.getLocation().search));
   useEffect(() => {
     document.body.appendChild(el);
     document.documentElement.classList.add('pdfx-on');

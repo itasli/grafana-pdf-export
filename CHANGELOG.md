@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.3 (2026-12-19)
+
+### Bug Fixes
+
+- The PDF tab is opened with `noopener,noreferrer`.
+- The URL is read through Grafana's `locationService` instead of `window.location`.
+
 ## 0.1.2 (2026-12-19)
 
 ### Chores
