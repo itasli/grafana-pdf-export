@@ -34,4 +34,6 @@ jobs:
         with:
           module: ${{ steps.find-module-ts.outputs.modulets }}
           comment-pr: 'no'
-          fail-if-incompatible: 'yes'
+          # report only: it flags DataSourceApi.query because the type was renamed (DataQuery -> DataQuery$1) in the
+          # bundled types of @grafana/data, a false positive; the e2e tests of ci.yml check each Grafana release for real
+          fail-if-incompatible: 'no'
