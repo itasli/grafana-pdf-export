@@ -227,6 +227,16 @@ jobs:
       #     path: grafana-server.log
       #     retention-days: 5
 
+  # One check for the branch protection of main: the e2e job names change with the Grafana versions.
+  result:
+    needs: [build, resolve-versions, playwright-tests]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - run: '! grep -qE "failure|cancelled" <<< "$RESULTS"'
+        env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+
   # A run started by grafana-release.yml (or by hand) has no author to notify: a failure opens an issue instead
   # (or comments the open one), and GitHub notifies the repository's watchers.
   report-failure:

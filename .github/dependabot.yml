@@ -11,18 +11,13 @@ updates:
       exclude:
         - '@grafana/plugin-e2e'
     open-pull-requests-limit: 5
-    # Types of the oldest supported Grafana (13.1, React 18): bump them only when raising grafanaDependency.
+    # Major updates of the development tools come with create-plugin updates (npx @grafana/create-plugin@latest update).
     ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+      # types of the oldest supported Grafana (13.1): bump them only when raising grafanaDependency
       - dependency-name: '@grafana/data'
       - dependency-name: '@grafana/runtime'
-      - dependency-name: 'react'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'react-dom'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@types/react'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@types/react-dom'
-        update-types: ['version-update:semver-major']
     commit-message:
       prefix: 'chore'
       include: 'scope'

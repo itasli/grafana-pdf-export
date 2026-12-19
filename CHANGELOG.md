@@ -1,8 +1,10 @@
 # Changelog
 
-## 0.1.0
+## 0.1.0 (2026-12-19)
 
 First release.
+
+### Features
 
 - Export a dashboard to an A4 PDF from the panel menu (Extensions → Export dashboard to PDF), with the official image renderer.
 - No panel cut by a page break; tables printed in full and split over pages with their header repeated.
