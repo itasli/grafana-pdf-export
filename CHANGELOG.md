@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.2 (2026-12-19)
+
+### Chores
+
+- Dependencies: TypeScript 5.9.3, Grafana plugin actions (build-plugin 2.0.3, is-compatible 1.1.1), fetch-metadata 3.
+- Dependabot: one grouped pull request a month, merged automatically when the CI passes.
+
 ## 0.1.1 (2026-12-19)
 
 ### Chores

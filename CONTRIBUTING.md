@@ -67,8 +67,8 @@ out, so new Grafana versions are tested even when the plugin does not change. If
 
 Pushing a tag `vX.Y.Z` that matches `version` in `package.json` runs `.github/workflows/release.yml`: it builds and
 tests the plugin, then publishes a GitHub release with the zip and its sha1, notes taken from `CHANGELOG.md`.
-Dependabot pull requests (minor and patch updates of the development tools) are merged automatically when the CI
-passes; major updates are ignored.
+Dependabot opens one grouped pull request a month (minor and patch updates), merged automatically when the CI
+passes; major updates of the development tools are ignored.
 
 ```sh
 npm version 0.2.0 --no-git-tag-version   # then add a "## 0.2.0" section to CHANGELOG.md
