@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.1.1 (2026-12-19)
+
+### Chores
+
+- Release notes taken from this changelog, provenance attestation of the zip.
+- README ready for the Grafana plugin catalog: build and manual installation moved to CONTRIBUTING.md.
+
 ## 0.1.0 (2026-12-19)
 
 First release.

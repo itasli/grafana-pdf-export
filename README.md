@@ -32,37 +32,18 @@ Example: [the full PDF of the demo dashboard](https://github.com/itasli/grafana-
   (`[rendering] server_url`, `callback_url`, and `renderer_token` from Grafana 13.4). Its embedded Chromium must be
   version 140 or later, as in recent renderer releases.
 
-## Installation
+## Configuration
 
-1. Download the zip of the [latest release](https://github.com/itasli/grafana-pdf-export/releases/latest) and unzip
-   it into Grafana's plugin directory, or let the Grafana CLI do it:
+Enable the app in **Administration → Plugins and data → Plugins → Dashboard PDF Export → Enable**, or with
+provisioning:
 
-   ```sh
-   grafana cli --pluginUrl https://github.com/itasli/grafana-pdf-export/releases/download/v0.1.0/itasli-pdfexport-app-0.1.0.zip \
-     plugins install itasli-pdfexport-app
-   ```
-
-   The zip contains an `itasli-pdfexport-app` folder, which ends up as `/var/lib/grafana/plugins/itasli-pdfexport-app`.
-
-2. The plugin is not signed yet, so allow it in `grafana.ini`:
-
-   ```ini
-   [plugins]
-   allow_loading_unsigned_plugins = itasli-pdfexport-app
-   ```
-
-3. Restart Grafana. Then enable the app in **Administration → Plugins and data → Plugins → Dashboard PDF Export →
-   Enable**, or with provisioning (`/etc/grafana/provisioning/plugins/pdfexport.yaml`):
-
-   ```yaml
-   apiVersion: 1
-   apps:
-     - type: itasli-pdfexport-app
-       org_id: 1
-       enabled: true
-   ```
-
-When you upgrade the plugin, restart Grafana so that browsers load the new version.
+```yaml
+apiVersion: 1
+apps:
+  - type: itasli-pdfexport-app
+    org_id: 1
+    enabled: true
+```
 
 ## Usage
 
@@ -110,7 +91,7 @@ the A4 page breaks and tells the renderer that the page is ready. The menu entry
 ## Feedback and contributing
 
 Bugs, questions and ideas: [open an issue](https://github.com/itasli/grafana-pdf-export/issues). To build the plugin
-or contribute, see [CONTRIBUTING.md](https://github.com/itasli/grafana-pdf-export/blob/main/CONTRIBUTING.md).
+or install it before it is listed in the Grafana plugin catalog, see [CONTRIBUTING.md](https://github.com/itasli/grafana-pdf-export/blob/main/CONTRIBUTING.md).
 
 ## License
 

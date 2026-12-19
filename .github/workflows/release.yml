@@ -14,6 +14,8 @@ jobs:
   release:
     permissions:
       contents: write
+      id-token: write # provenance attestation of the zip, checked by the Grafana plugin submission
+      attestations: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -21,13 +23,16 @@ jobs:
           persist-credentials: false
 
       - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.0
+        with:
+          attestation: true
         # To sign the plugin, save a Grafana access policy token as a repository secret and uncomment:
         # (https://grafana.com/developers/plugin-tools/publish-a-plugin/sign-a-plugin#generate-an-access-policy-token)
-        # with:
         #   policy_token: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
 
-      # build-plugin creates a draft release: publish it.
+      # build-plugin creates a draft release with generic notes: publish it, with the CHANGELOG section of the version.
       - name: Publish the release
-        run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+        run: |
+          awk -v v="## ${GITHUB_REF_NAME#v}" '$0 == v || index($0, v " ") == 1 {on = 1; next} on && /^## / {exit} on' CHANGELOG.md > notes.md
+          gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

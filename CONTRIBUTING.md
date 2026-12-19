@@ -3,6 +3,28 @@
 Bugs and ideas: [open an issue](https://github.com/itasli/grafana-pdf-export/issues). Pull requests are welcome; the CI
 must pass.
 
+## Install a build from GitHub
+
+1. Download the zip of the [latest release](https://github.com/itasli/grafana-pdf-export/releases/latest) and unzip
+   it into Grafana's plugin directory, or let the Grafana CLI do it:
+
+   ```sh
+   grafana cli --pluginUrl https://github.com/itasli/grafana-pdf-export/releases/download/v0.1.1/itasli-pdfexport-app-0.1.1.zip \
+     plugins install itasli-pdfexport-app
+   ```
+
+   The zip contains an `itasli-pdfexport-app` folder, which ends up as `/var/lib/grafana/plugins/itasli-pdfexport-app`.
+
+2. The plugin is not signed yet, so allow it in `grafana.ini`:
+
+   ```ini
+   [plugins]
+   allow_loading_unsigned_plugins = itasli-pdfexport-app
+   ```
+
+3. Restart Grafana and enable the app (see the README). When you upgrade the plugin, restart Grafana so that browsers
+   load the new version.
+
 ## Development
 
 The plugin was scaffolded with [`@grafana/create-plugin`](https://grafana.com/developers/plugin-tools/): TypeScript and
