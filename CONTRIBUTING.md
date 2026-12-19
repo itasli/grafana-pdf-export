@@ -9,7 +9,7 @@ must pass.
    it into Grafana's plugin directory, or let the Grafana CLI do it:
 
    ```sh
-   grafana cli --pluginUrl https://github.com/itasli/grafana-pdf-export/releases/download/v0.1.1/itasli-pdfexport-app-0.1.1.zip \
+   grafana cli --pluginUrl https://github.com/itasli/grafana-pdf-export/releases/download/v0.1.2/itasli-pdfexport-app-0.1.2.zip \
      plugins install itasli-pdfexport-app
    ```
 
