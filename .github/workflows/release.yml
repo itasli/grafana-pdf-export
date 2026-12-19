@@ -22,7 +22,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.0
+      - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.3
         with:
           attestation: true
         # To sign the plugin, save a Grafana access policy token as a repository secret and uncomment:
