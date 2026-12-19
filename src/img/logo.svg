@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- A4 page with a folded corner -->
+  <path d="M15 4h25l13 13v43H15z" fill="#fff" stroke="#3865ab" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 4v13h13" fill="#dbe6f7" stroke="#3865ab" stroke-width="3" stroke-linejoin="round"/>
+  <!-- a small dashboard on it: title, bar chart, table rows -->
+  <rect x="21" y="12" width="13" height="3" rx="1.5" fill="#3865ab"/>
+  <rect x="21" y="27" width="5" height="10" rx="1" fill="#f2cc0c"/>
+  <rect x="28" y="22" width="5" height="15" rx="1" fill="#ff9830"/>
+  <rect x="35" y="25" width="5" height="12" rx="1" fill="#f2cc0c"/>
+  <rect x="42" y="19" width="5" height="18" rx="1" fill="#ff9830"/>
+  <rect x="21" y="41" width="26" height="2.5" rx="1.25" fill="#84aff1"/>
+  <rect x="21" y="46" width="26" height="2.5" rx="1.25" fill="#84aff1"/>
+  <!-- PDF badge -->
+  <rect x="4" y="44" width="30" height="16" rx="3" fill="#e02f44"/>
+  <text x="19" y="56.2" text-anchor="middle" font-family="Inter, Helvetica, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#fff">PDF</text>
+</svg>

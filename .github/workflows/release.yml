@@ -1,0 +1,33 @@
+# On a version tag (v1.2.3, matching "version" in package.json): build, test, package the plugin and publish a
+# GitHub release with the zip and its sha1, release notes taken from CHANGELOG.md.
+# (See https://github.com/grafana/plugin-actions/blob/main/build-plugin/README.md)
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions: read-all
+
+jobs:
+  release:
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: grafana/plugin-actions/build-plugin@build-plugin/v2.0.0
+        # To sign the plugin, save a Grafana access policy token as a repository secret and uncomment:
+        # (https://grafana.com/developers/plugin-tools/publish-a-plugin/sign-a-plugin#generate-an-access-policy-token)
+        # with:
+        #   policy_token: ${{ secrets.GRAFANA_ACCESS_POLICY_TOKEN }}
+
+      # build-plugin creates a draft release: publish it.
+      - name: Publish the release
+        run: gh release edit "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft=false --latest
+        env:
+          GH_TOKEN: ${{ github.token }}

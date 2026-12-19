@@ -1,0 +1,192 @@
+{
+  "uid": "pdfexport-demo",
+  "title": "PDF export demo",
+  "schemaVersion": 41,
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "templating": {
+    "list": [
+      {
+        "name": "server",
+        "label": "Server",
+        "type": "query",
+        "datasource": {
+          "type": "grafana-testdata-datasource",
+          "uid": "pdfx-testdata"
+        },
+        "query": "*",
+        "definition": "*",
+        "regex": "/[AB]/",
+        "multi": true,
+        "includeAll": true,
+        "refresh": 1,
+        "current": {
+          "text": "All",
+          "value": "$__all"
+        },
+        "options": []
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "text",
+      "title": "About",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      "options": {
+        "mode": "markdown",
+        "content": "Demo dashboard of the **Dashboard PDF Export** plugin: stats, a repeated panel, a time series and a long table split over pages."
+      }
+    },
+    {
+      "id": 2,
+      "title": "CPU",
+      "type": "gauge",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "pdfx-testdata"
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "pdfx-testdata"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Memory",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "pdfx-testdata"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 6
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "pdfx-testdata"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Server $server",
+      "type": "stat",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "pdfx-testdata"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 12,
+        "h": 5
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "pdfx-testdata"
+          }
+        }
+      ],
+      "repeat": "server",
+      "maxPerRow": 2
+    },
+    {
+      "id": 5,
+      "title": "Requests",
+      "type": "timeseries",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "pdfx-testdata"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 11,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "random_walk",
+          "seriesCount": 4,
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "pdfx-testdata"
+          }
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "type": "row",
+      "title": "Details",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 19,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "id": 7,
+      "title": "Inventory (60 rows)",
+      "type": "table",
+      "datasource": {
+        "type": "grafana-testdata-datasource",
+        "uid": "pdfx-testdata"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 24,
+        "h": 10
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "scenarioId": "csv_content",
+          "csvContent": "host,region,cpu,memory,status\nsrv000,asia,18,98,OK\nsrv001,us,9,16,OK\nsrv002,us,64,61,OK\nsrv003,us,84,27,WARN\nsrv004,us,13,4,OK\nsrv005,us,50,78,OK\nsrv006,eu,98,90,CRIT\nsrv007,us,58,93,OK\nsrv008,asia,30,14,OK\nsrv009,eu,41,3,OK\nsrv010,asia,4,70,OK\nsrv011,us,2,88,OK\nsrv012,us,28,93,OK\nsrv013,asia,4,29,OK\nsrv014,us,98,64,CRIT\nsrv015,eu,71,45,WARN\nsrv016,asia,30,29,OK\nsrv017,us,98,38,CRIT\nsrv018,us,3,72,OK\nsrv019,eu,83,24,WARN\nsrv020,asia,81,38,WARN\nsrv021,asia,16,43,OK\nsrv022,asia,93,65,CRIT\nsrv023,asia,55,86,OK\nsrv024,us,25,37,OK\nsrv025,us,76,65,WARN\nsrv026,asia,51,5,OK\nsrv027,eu,62,96,OK\nsrv028,us,52,86,OK\nsrv029,us,23,71,OK\nsrv030,asia,90,95,CRIT\nsrv031,eu,48,57,OK\nsrv032,asia,85,14,WARN\nsrv033,asia,21,51,OK\nsrv034,us,48,94,OK\nsrv035,us,4,6,OK\nsrv036,asia,40,79,OK\nsrv037,asia,76,51,WARN\nsrv038,eu,83,22,WARN\nsrv039,eu,65,2,OK\nsrv040,eu,99,70,CRIT\nsrv041,eu,71,52,WARN\nsrv042,us,66,74,OK\nsrv043,us,46,35,OK\nsrv044,asia,85,78,WARN\nsrv045,eu,94,50,CRIT\nsrv046,asia,95,17,CRIT\nsrv047,asia,67,27,OK\nsrv048,eu,55,62,OK\nsrv049,asia,47,71,OK\nsrv050,asia,26,53,OK\nsrv051,us,63,54,OK\nsrv052,eu,45,69,OK\nsrv053,asia,70,79,WARN\nsrv054,us,43,77,OK\nsrv055,eu,4,82,OK\nsrv056,asia,23,75,OK\nsrv057,eu,24,71,OK\nsrv058,eu,33,87,OK\nsrv059,eu,10,3,OK",
+          "datasource": {
+            "type": "grafana-testdata-datasource",
+            "uid": "pdfx-testdata"
+          }
+        }
+      ]
+    }
+  ]
+}

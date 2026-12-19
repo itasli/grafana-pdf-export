@@ -1,0 +1,38 @@
+# Runs the CI when Grafana publishes a release. GitHub cannot trigger a workflow on another repository's release,
+# so this checks the releases of grafana/grafana every 6 hours and starts ci.yml if one was published in the window
+# [now - 7 h, now - 1 h]: each release is seen once, an hour after it is out (time for its Docker image to be there).
+# ci.yml then resolves the Grafana versions to test again, the new release included.
+name: New Grafana release
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write # to start ci.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Look for new Grafana releases
+        id: releases
+        run: |
+          tags=$(gh api 'repos/grafana/grafana/releases?per_page=30' --jq '[.[]
+            | select(.prerelease == false and .draft == false)
+            | select((.published_at | fromdateiso8601) as $t | $t > now - 25200 and $t <= now - 3600)
+            | .tag_name] | join(" ")')
+          echo "New Grafana releases: ${tags:-none}"
+          echo "tags=$tags" >> "$GITHUB_OUTPUT"
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+      - name: Start the CI
+        if: steps.releases.outputs.tags != ''
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$DEFAULT_BRANCH" -f grafana_releases="$TAGS"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+          TAGS: ${{ steps.releases.outputs.tags }}

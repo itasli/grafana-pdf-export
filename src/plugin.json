@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/grafana/grafana/main/docs/sources/developers/plugins/plugin.schema.json",
+  "type": "app",
+  "name": "Dashboard PDF Export",
+  "id": "itasli-pdfexport-app",
+  "info": {
+    "keywords": ["pdf", "export", "report", "print"],
+    "description": "Export a dashboard to a clean A4 PDF (no cut panels, full tables) with the official image renderer",
+    "author": {
+      "name": "itasli",
+      "url": "https://github.com/itasli"
+    },
+    "links": [
+      {
+        "name": "Source code",
+        "url": "https://github.com/itasli/grafana-pdf-export"
+      }
+    ],
+    "logos": {
+      "small": "img/logo.svg",
+      "large": "img/logo.svg"
+    },
+    "screenshots": [
+      {
+        "name": "PDF of the demo dashboard",
+        "path": "img/screenshot.png"
+      }
+    ],
+    "version": "%VERSION%",
+    "updated": "%TODAY%"
+  },
+  "dependencies": {
+    "grafanaDependency": ">=13.1.0",
+    "plugins": []
+  },
+  "extensions": {
+    "addedLinks": [
+      {
+        "targets": ["grafana/dashboard/panel/menu"],
+        "title": "Export dashboard to PDF",
+        "description": "A4 PDF of the dashboard (current time range and variables)"
+      }
+    ]
+  }
+}
